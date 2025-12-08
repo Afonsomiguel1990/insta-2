@@ -9,19 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#ad2bee",
-        "background-dark": "#1c1022",
-        "background-card": "#231c27",
-        "text-muted": "#b09db9",
+        primary: "#FFD13A",
+        "background-light": "#f6f6f8",
+        "background-dark": "#101622",
       },
       fontFamily: {
-        display: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui"],
-        body: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui"],
+        display: ["Space Grotesk", "sans-serif"],
       },
       borderRadius: {
-        DEFAULT: "1rem",
-        lg: "2rem",
-        xl: "3rem",
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px",
       },
     },
   },

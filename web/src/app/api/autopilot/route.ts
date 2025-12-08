@@ -61,7 +61,7 @@ export async function POST() {
         });
 
         const b64 = imageResult.response.candidates
-          ?.flatMap((c) => c.content?.parts || [])
+          ?.flatMap((c: { content?: { parts?: Array<{ inlineData?: { data?: string } }> } }) => c.content?.parts || [])
           .find((p: { inlineData?: { data?: string } }) => p.inlineData)
           ?.inlineData?.data as string | undefined;
 

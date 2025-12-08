@@ -10,7 +10,8 @@ export function GuestGuard({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading && user) {
-      router.push("/");
+      // User is logged in, redirect to home
+      router.push("/dashboard");
     }
   }, [user, loading, router]);
 
@@ -31,6 +32,3 @@ export function GuestGuard({ children }: { children: React.ReactNode }) {
 
   return <>{children}</>;
 }
-
-
-

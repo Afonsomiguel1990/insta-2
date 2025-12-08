@@ -5,6 +5,7 @@ import {
   getAdminStorage,
 } from "@/lib/firebase/admin";
 import { getImageModel, getTextModel } from "@/lib/vertex";
+import { consumeCredits, hasCredits, CREDIT_COSTS } from "@/lib/credits";
 import { v4 as uuidv4 } from "uuid";
 
 type GenerateRequest = {
@@ -50,34 +51,59 @@ export async function POST(request: NextRequest) {
   const pillar = body.pillar || "general";
   const tone = body.tone || "informal";
   const styleTags = body.styleTags || [];
+  const creditCost = CREDIT_COSTS.single; // TODO: support carousel
+
+  // Check credits before generation
+  const hasEnoughCredits = await hasCredits(uid, creditCost);
+  if (!hasEnoughCredits) {
+    return NextResponse.json(
+      { error: "Créditos insuficientes. Faz upgrade do plano para continuar." },
+      { status: 402 }
+    );
+  }
 
   try {
     const textModel = getTextModel();
-    const prompt = [
-      `Cria um breve de post para social media.`,
-      `Tema: ${topic}.`,
-      `Pilar: ${pillar}.`,
-      `Tom: ${tone}.`,
-      `Inclui: caption completa (PT), CTA curto e prompt de imagem conciso.`,
-      styleTags.length ? `Estilo visual: ${styleTags.join(", ")}.` : "",
-    ].join(" ");
+
+    // Request JSON output to avoid markdown/briefing issues
+    const prompt = `Gera um post para Instagram sobre: "${topic}"
+Pilar de conteúdo: ${pillar}
+Tom de voz: ${tone}
+${styleTags.length ? `Estilo visual desejado: ${styleTags.join(", ")}` : ""}
+
+Responde APENAS com um JSON válido neste formato exato (sem markdown, sem explicações):
+{
+  "caption": "caption em português pronta para publicar (máximo 300 caracteres)",
+  "cta": "call to action curto",
+  "imagePrompt": "prompt detalhado em inglês para gerar uma imagem, incluindo estilo visual, cores, composição"
+}`;
 
     const textResult = await textModel.generateContent(prompt);
     const textResponse =
       textResult.response.candidates?.[0]?.content?.parts?.[0]?.text || "";
 
-    const captionMatch = textResponse.match(/Caption:\s*(.+)/i);
-    const ctaMatch = textResponse.match(/CTA:\s*(.+)/i);
-    const imagePromptMatch = textResponse.match(/Prompt de imagem:\s*(.+)/i);
+    // Parse JSON response - handle potential markdown code blocks
+    const cleanJson = textResponse
+      .replace(/```json\n?/gi, "")
+      .replace(/```\n?/gi, "")
+      .trim();
 
-    const caption =
-      captionMatch?.[1]?.trim() ||
-      textResponse.slice(0, 400) ||
-      "Post gerado.";
-    const cta = ctaMatch?.[1]?.trim() || "Sabe mais em breve.";
-    const imagePrompt =
-      imagePromptMatch?.[1]?.trim() ||
-      `Social media post, topic: ${topic}, style: ${styleTags.join(", ")}`;
+    let caption = "Post gerado pela Branda ✨";
+    let cta = "Sabe mais em breve!";
+    let imagePrompt = `Professional social media post about ${topic}, modern design, vibrant colors, high quality`;
+
+    try {
+      const parsed = JSON.parse(cleanJson);
+      caption = parsed.caption || caption;
+      cta = parsed.cta || cta;
+      imagePrompt = parsed.imagePrompt || imagePrompt;
+    } catch {
+      // If JSON parsing fails, try to extract from raw response
+      console.warn("JSON parse failed, using fallback extraction");
+      if (textResponse.length > 10) {
+        caption = textResponse.slice(0, 300).replace(/[#*_`]/g, "").trim();
+      }
+    }
 
     let imageUrl =
       "https://placehold.co/1024x1024/1c1022/ad2bee?text=Gerado+via+Gemini";
@@ -94,7 +120,7 @@ export async function POST(request: NextRequest) {
       });
 
       const b64 = imageResult.response.candidates
-        ?.flatMap((c) => c.content?.parts || [])
+        ?.flatMap((c: { content?: { parts?: Array<{ inlineData?: { data?: string } }> } }) => c.content?.parts || [])
         .find((p: { inlineData?: { data?: string } }) => p.inlineData)
         ?.inlineData?.data as string | undefined;
 
@@ -130,8 +156,12 @@ export async function POST(request: NextRequest) {
       caption,
       cta,
       hashtags: [],
+      creditsUsed: creditCost,
       createdAt: new Date().toISOString(),
     });
+
+    // Consume credits after successful save
+    await consumeCredits(uid, creditCost);
 
     return NextResponse.json({
       id: postId,
@@ -140,10 +170,11 @@ export async function POST(request: NextRequest) {
       imageUrl,
       pillar,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Erro na geração do post:", error);
 
-    if (error.message?.includes("PERMISSION_DENIED")) {
+    const errorMessage = error instanceof Error ? error.message : "";
+    if (errorMessage.includes("PERMISSION_DENIED")) {
       return NextResponse.json(
         {
           error:

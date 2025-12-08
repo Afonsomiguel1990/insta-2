@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login/Registro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFD60A",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#212121",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-col w-full h-full p-4 mx-auto max-w-md">
+<!-- Logo and Tagline Section -->
+<div class="flex flex-col items-center justify-center pt-12 pb-8">
+<div class="w-full flex justify-center pb-4">
+<div class="w-24 h-24 bg-center bg-no-repeat bg-contain rounded-xl" data-alt="Stylized banana logo for Nano Banana app" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfmR_MdGK1pSKWRuUZ2ngWJn_36wO2v9b_y5btXnO6YqWci64tCkRNfs5wnkEKuvaTBY8yyIGXVLXdqn6bKhW2ty42H7FNuDKTGoBuaBLhOG-pkW8qklyAHJ_25BW-VG6iVeJ5SNQBmnCFx26mD5F_lNP1TWnT0rggb7db-chByFyk0yUqVk-exzUyIQb8tbleHnBSzmHN7QjilZBpmKVXdDeB3ytLoY60m4ntkW7scRn2f1JkH8ahUAv1IWe85FP5qZ-I60oiQhA");'></div>
+</div>
+<h3 class="text-black dark:text-white tracking-light text-2xl font-bold leading-tight text-center pb-2">Aprimore suas fotos com IA</h3>
+</div>
+<!-- Segmented Control -->
+<div class="flex px-0 py-3">
+<div class="flex h-12 flex-1 items-center justify-center rounded-lg bg-gray-200 dark:bg-[#1D3557]/30 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-background-light has-[:checked]:dark:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-black dark:has-[:checked]:text-white text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">Entrar</span>
+<input checked="" class="invisible w-0" name="auth-toggle" type="radio" value="Entrar"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-background-light has-[:checked]:dark:bg-background-dark has-[:checked]:shadow-sm has-[:checked]:text-black dark:has-[:checked]:text-white text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">Criar Conta</span>
+<input class="invisible w-0" name="auth-toggle" type="radio" value="Criar Conta"/>
+</label>
+</div>
+</div>
+<!-- Form Section -->
+<div class="flex flex-col gap-4 py-3">
+<label class="flex flex-col flex-1">
+<p class="text-black dark:text-white text-base font-medium leading-normal pb-2">Email</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-gray-200 dark:bg-[#1D3557]/30 h-14 placeholder:text-gray-500 dark:placeholder:text-gray-400 p-4 text-base font-normal leading-normal" placeholder="Digite seu email" type="email" value=""/>
+</div>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-black dark:text-white text-base font-medium leading-normal pb-2">Senha</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg bg-gray-200 dark:bg-[#1D3557]/30">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-transparent h-14 placeholder:text-gray-500 dark:placeholder:text-gray-400 p-4 pr-2 text-base font-normal leading-normal" placeholder="Digite sua senha" type="password" value=""/>
+<button aria-label="Toggle password visibility" class="text-gray-500 dark:text-gray-400 flex items-center justify-center pr-4 rounded-r-lg">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</label>
+</div>
+<div class="flex justify-end pt-2 pb-6">
+<a class="text-primary text-sm font-medium hover:underline" href="#">Esqueci a Senha?</a>
+</div>
+<!-- CTA Button -->
+<div class="py-3">
+<button class="w-full h-14 bg-primary rounded-lg text-black text-lg font-bold flex items-center justify-center shadow-md hover:bg-primary/90 transition-colors">
+                    Entrar
+                </button>
+</div>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-6">
+<hr class="flex-grow border-t border-gray-300 dark:border-gray-700"/>
+<span class="text-gray-500 dark:text-gray-400 text-sm font-medium">OU</span>
+<hr class="flex-grow border-t border-gray-300 dark:border-gray-700"/>
+</div>
+<!-- Social Logins -->
+<div class="flex flex-col gap-4">
+<button class="w-full h-14 bg-gray-900 rounded-lg text-white text-base font-semibold flex items-center justify-center gap-3 border border-transparent hover:bg-gray-800 transition-colors">
+<div class="w-6 h-6 bg-center bg-no-repeat bg-contain" data-alt="Apple logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4Waj2grqwfBYeRyzHOss4ErXgwLtogyshFWVWWzVUtDxHRzggu17LPYbtPf525t8pJPAh_6pKwdALia18WreUtNCOOpsIokZZrTtW59DtJmr78PUTyBNCoyAE0q_GrPhc3gyu7pH1OY1hCKYEszeQXyDpDAIW7Nh5YngARThhJn92-km2R0EpAyvWn9g6RrATtFLVGJvYzAu4qD7zTq2-nuzmPvh8V6kVKcY0LKSLvKNx4mvK_tapuxS1NuvHux8Yphigt2WfNKY");'></div>
+                    Continuar com Apple
+                </button>
+<button class="w-full h-14 bg-white dark:bg-blue-500 rounded-lg text-black dark:text-white text-base font-semibold flex items-center justify-center gap-3 border border-gray-200 dark:border-transparent hover:bg-gray-100 dark:hover:bg-blue-600 transition-colors">
+<div class="w-6 h-6 bg-center bg-no-repeat bg-contain" data-alt="Google logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCRip2WfbudgojTRFOMpF_j9FaFPhU2uOx7F-JDVX-q9c5YILpYoNaXAKpfI-VjELvWu99ll4QQ0fmF9ypU9U6kxBQjG5OiayZXZ1AF2nLMSqpEJrQEOphX8ATLzqqHvE2P3obWPTfiEJ_nzXLwf6-OCm_913klbmQrM4NhcFswFZDoLYT7ZXu5LxDAPYhh1TuVTvFx_25wnKeJldGzwKDW7BH3XPW0jZthNiIo4ciyVwFVXY5SMVWtE3e-M3Kcc-JAmQ5gIeTP3kE");'></div>
+                    Continuar com Google
+                </button>
+</div>
+<!-- Footer Links -->
+<div class="flex-grow"></div>
+<div class="text-center text-gray-500 dark:text-gray-400 text-xs py-8">
+<p>Ao continuar, você concorda com nossos</p>
+<p><a class="font-semibold text-black dark:text-white hover:underline" href="#">Termos de Serviço</a> e <a class="font-semibold text-black dark:text-white hover:underline" href="#">Política de Privacidade</a>.</p>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+Starting REST API test...
+Testing Vertex AI REST API...
+Project: boxwood-complex-480116-t0
+Location: global
+Model: gemini-3-pro-image-preview
+Client Email: firebase-adminsdk-fbsvc@boxwood-complex-480116-t0.iam.gserviceaccount.com
+Got access token successfully!
+Endpoint: https://aiplatform.googleapis.com/v1/projects/boxwood-complex-480116-t0/locations/global/publishers/google/models/gemini-3-pro-image-preview:generateContent
+Sending request...
+Response status: 200
+Response body: {
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "**Designing a Metropolis**\n\nI'm focused on developing the visual aspects of a futuristic city. My primary consideration is crafting a sprawling metropolis at night. I'm exploring how to depict the architecture, thinking about towering structures.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Visualizing a Futuristic Scene**\n\nI am currently working on the visual components of a futuristic city. Specifically, I'm concentrating on establishing a dynamic nighttime cityscape, complete with flying vehicles, and neon lights. The goal is to make the city feel alive. I'm focusing on the interplay of architecture and advanced transport.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Verifying Image Correspondence**\n\nI'm currently reviewing the generated image and cross-referencing it with the user's initial request. I'm noting the presence or absence of specific elements to gauge the degree to which the visual output aligns with the provided prompt. I am focused on the features explicitly mentioned.\n\n\n",
+            "thought": true
+          },
+          {
+            "text": "**Evaluating Prompt Alignment**\n\nI've examined the image and verified its correspondence to the user's prompt. I've confirmed that the critical elements are included. The futuristic cityscape, the flying cars, and the neon lights are all present, as specified. The image's core elements align well with the prompt.\n\n\n",
+            "thought": true
+          },
+          {
+            "inlineData": {
+              "mimeType": "image/png",
+              "data": "iVBORw0KGgoAAAANSUhEUgAABYAAAAMACAIAAAASU1SbAAAAiXpUWHRSYXcgcHJvZmlsZSB0eXBlIGlwdGMAAAiZTYwxDgIxDAT7vOKekDjrtV1T0VHwgbtcIiEhgfh/QaDgmGlWW0w6X66n5fl6jNu9p+ULkapDENgzpj+Kl5aFfa6KnYWgSjZjGOiSYRxTY/v8KIijI/rXyc236kHdAK22RvHVummEN+91ML0BQ+siou79Wm

@@ -1,168 +1,98 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { collection, onSnapshot, orderBy, query, where } from "firebase/firestore";
-import { Settings, Bell } from "lucide-react";
-import { firestore, firebaseAuth } from "@/lib/firebase/client";
-import { AuthGuard } from "@/components/auth/AuthGuard";
-import { BottomNav } from "@/components/layout/BottomNav";
+import Link from "next/link";
+import { PageTransition } from "@/components/ui/PageTransition";
 
-type Post = {
-  id: string;
-  caption?: string;
-  pillar?: string;
-  source?: string;
-  images?: { url: string }[];
-  createdAt?: { toDate: () => Date } | string | Date;
-};
+import { useAuth } from "@/hooks/useAuth";
 
-function formatDate(input: Post["createdAt"]) {
-  if (!input) return "";
-  if (typeof input === "string") {
-    const date = new Date(input);
-    return `Generated: ${date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })}`;
+const samples = [
+  {
+    before: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNTODEBOrNTBaC6fBSC1748zlfhgrx3KByKRnLWfnEd25R45_ZmWvxr04RSsvY1JcdbBxSwGetslmkFo2qT-0eBxDJOWip49CfV0mAQmNSLHTV8z7rYeUKF9P-VZAKssAyoHQpD_5pVVy1pdqbdrtLERvG8vWFxcaJ_fgT-h55EryYfAkeU0tyY8QcbA2ZFXfHdVMZ_feXvx7nFe6jmCDQ1GIQzqgqc9TnVSoCexMZe-apV8jbEWpvs2F0cWOLzxjOkq4Gq4cU6HY",
+    after: "https://lh3.googleusercontent.com/aida-public/AB6AXuDAMHbvnG1AZ46UHexsm5UeYFvO5wSm5NwDUjQw5fi545rqEOvaiT9SvEWGOuOqA9_KxHMg-jIASf9d3I5VzfEnwbofd1G4crR24uUBRnS9w_u5ddL7QUExx751tM9nNDHL7YIQHF46UQTX0vgA2xFsq9C1E_AvrYkCihX_acBhR4SG750NlQ2g1Lr9QbSb8FNv7xLYbXfbfyKwGqAypI-kFGkOQlCs5jJ2LtO9EYn5FdCFherx-ebTrzhgygSB33wOG1YU8htE5f8"
+  },
+  {
+    before: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNTODEBOrNTBaC6fBSC1748zlfhgrx3KByKRnLWfnEd25R45_ZmWvxr04RSsvY1JcdbBxSwGetslmkFo2qT-0eBxDJOWip49CfV0mAQmNSLHTV8z7rYeUKF9P-VZAKssAyoHQpD_5pVVy1pdqbdrtLERvG8vWFxcaJ_fgT-h55EryYfAkeU0tyY8QcbA2ZFXfHdVMZ_feXvx7nFe6jmCDQ1GIQzqgqc9TnVSoCexMZe-apV8jbEWpvs2F0cWOLzxjOkq4Gq4cU6HY",
+    after: "https://lh3.googleusercontent.com/aida-public/AB6AXuDAMHbvnG1AZ46UHexsm5UeYFvO5wSm5NwDUjQw5fi545rqEOvaiT9SvEWGOuOqA9_KxHMg-jIASf9d3I5VzfEnwbofd1G4crR24uUBRnS9w_u5ddL7QUExx751tM9nNDHL7YIQHF46UQTX0vgA2xFsq9C1E_AvrYkCihX_acBhR4SG750NlQ2g1Lr9QbSb8FNv7xLYbXfbfyKwGqAypI-kFGkOQlCs5jJ2LtO9EYn5FdCFherx-ebTrzhgygSB33wOG1YU8htE5f8" // Placeholder
+  },
+  {
+    before: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNTODEBOrNTBaC6fBSC1748zlfhgrx3KByKRnLWfnEd25R45_ZmWvxr04RSsvY1JcdbBxSwGetslmkFo2qT-0eBxDJOWip49CfV0mAQmNSLHTV8z7rYeUKF9P-VZAKssAyoHQpD_5pVVy1pdqbdrtLERvG8vWFxcaJ_fgT-h55EryYfAkeU0tyY8QcbA2ZFXfHdVMZ_feXvx7nFe6jmCDQ1GIQzqgqc9TnVSoCexMZe-apV8jbEWpvs2F0cWOLzxjOkq4Gq4cU6HY",
+    after: "https://lh3.googleusercontent.com/aida-public/AB6AXuDAMHbvnG1AZ46UHexsm5UeYFvO5wSm5NwDUjQw5fi545rqEOvaiT9SvEWGOuOqA9_KxHMg-jIASf9d3I5VzfEnwbofd1G4crR24uUBRnS9w_u5ddL7QUExx751tM9nNDHL7YIQHF46UQTX0vgA2xFsq9C1E_AvrYkCihX_acBhR4SG750NlQ2g1Lr9QbSb8FNv7xLYbXfbfyKwGqAypI-kFGkOQlCs5jJ2LtO9EYn5FdCFherx-ebTrzhgygSB33wOG1YU8htE5f8" // Placeholder
   }
-  if (input instanceof Date) {
-    return `Generated: ${input.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })}`;
-  }
-  if (input.toDate) {
-    const date = input.toDate();
-    return `Generated: ${date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    })}`;
-  }
-  return "";
-}
+];
 
-function getPillarColor(pillar: string) {
-  const colors: Record<string, string> = {
-    Educational: "bg-blue-500/20 text-blue-400",
-    Promoção: "bg-orange-500/20 text-orange-400",
-    Promotion: "bg-orange-500/20 text-orange-400",
-    "Behind the Scenes": "bg-teal-500/20 text-teal-400",
-    Bastidores: "bg-teal-500/20 text-teal-400",
-  };
-  return colors[pillar] || "bg-gray-500/20 text-gray-400";
-}
-
-function getSourceColor(source: string) {
-  if (source === "Autopilot") return "bg-green-500/20 text-green-400";
-  return "bg-gray-500/20 text-gray-400";
-}
-
-export default function Home() {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const user = firebaseAuth.currentUser;
-    if (!user) {
-      setLoading(false);
-      setPosts([]);
-      return;
-    }
-    const q = query(
-      collection(firestore, "posts"),
-      where("userId", "==", user.uid),
-      orderBy("createdAt", "desc")
-    );
-    const unsub = onSnapshot(q, (snap) => {
-      const data: Post[] = snap.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Record<string, unknown>),
-      }));
-      setPosts(data);
-      setLoading(false);
-    });
-    return () => unsub();
-  }, []);
+export default function LandingPage() {
+  const { user } = useAuth();
 
   return (
-    <AuthGuard>
-      <div className="min-h-screen bg-background-dark text-white flex flex-col">
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-background-dark/80 px-4 py-3 backdrop-blur">
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white/80 hover:bg-white/10 transition-colors">
-            <Settings className="h-5 w-5" />
-          </button>
-          <h1 className="text-lg font-semibold tracking-tight">Home Feed</h1>
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-white/80 hover:bg-white/10 transition-colors">
-            <Bell className="h-5 w-5" />
-          </button>
-        </header>
-
-        <main className="flex-1 px-4 pb-24 pt-6 space-y-4">
-          {loading && (
-            <section className="rounded-2xl bg-background-card p-4 shadow-lg border border-white/5">
-              <p className="text-sm text-text-muted">A carregar posts...</p>
-            </section>
-          )}
-
-          {!loading && posts.length === 0 && (
-            <section className="rounded-2xl bg-background-card p-4 shadow-lg border border-white/5">
-              <p className="text-sm text-text-muted">
-                Ainda não tens posts. Gera o primeiro em "Generate".
-              </p>
-            </section>
-          )}
-
-          {posts.map((post) => {
-            const imageUrl = post.images?.[0]?.url;
-            const pillar = post.pillar || "";
-            const source = post.source || "";
-            return (
-              <div
-                key={post.id}
-                className="rounded-2xl bg-background-card shadow-lg border border-white/5 overflow-hidden"
-              >
-                {imageUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={imageUrl}
-                    alt={post.caption || "Post"}
-                    className="w-full aspect-square object-cover"
-                  />
-                )}
-                <div className="p-4 space-y-2">
-                  <div className="flex gap-2 flex-wrap">
-                    {pillar && (
-                      <span
-                        className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${getPillarColor(pillar)}`}
-                      >
-                        {pillar}
-                      </span>
-                    )}
-                    {source && (
-                      <span
-                        className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${getSourceColor(source)}`}
-                      >
-                        {source}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm font-medium leading-normal text-white">
-                    {post.caption || "Sem legenda"}
-                  </p>
-                  <p className="text-xs text-text-muted">
-                    {formatDate(post.createdAt)}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </main>
-
-        <BottomNav />
+    <PageTransition className="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden font-display">
+      <div className="p-4 pt-6">
+        <div className="flex items-center gap-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary">
+            {/* Using Lucide icon instead of Material Symbols for simplicity/consistency if possible, or keep Material Symbols if preferred */}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-background-dark"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          </div>
+        </div>
       </div>
-    </AuthGuard>
+
+      <h1 className="text-gray-800 dark:text-white tracking-tight text-4xl font-bold leading-tight px-4 text-left pb-1 pt-4">
+        Sua foto, editada por um fotógrafo profissional.
+      </h1>
+      <p className="text-gray-600 dark:text-gray-300 text-base font-normal leading-normal pb-3 pt-1 px-4 text-left">
+        Nossa IA analisa e aprimora suas imagens com a perícia de um especialista,
+        revelando o melhor de cada momento.
+      </p>
+
+      {/* Carousel */}
+      <div className="w-full overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-3 px-4 py-4">
+          {samples.map((sample, index) => (
+            <div key={index} className="relative w-64 flex-shrink-0 aspect-[3/4] rounded-xl overflow-hidden group">
+              {/* After Image (Full Background) */}
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url("${sample.after}")` }}
+              />
+
+              {/* Before Image (Half Split) */}
+              <div className="absolute inset-0 w-1/2 overflow-hidden border-r border-white/50">
+                <div
+                  className="w-[200%] h-full bg-cover bg-center"
+                  style={{ backgroundImage: `url("${sample.before}")` }}
+                />
+              </div>
+
+              {/* Labels */}
+              <div className="absolute top-2 right-2 flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                <span>Depois</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </div>
+              <div className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                <span>Antes</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex-grow"></div>
+
+      <div className="w-full p-4 flex flex-col gap-3 sticky bottom-0 bg-background-light dark:bg-background-dark pt-4">
+        {user ? (
+          <Link href="/dashboard" className="flex w-full items-center justify-center rounded-xl bg-primary px-6 py-4 text-center font-bold text-background-dark transition-opacity duration-200 hover:opacity-80">
+            Ir para o App
+          </Link>
+        ) : (
+          <>
+            <Link href="/enhance" className="flex w-full items-center justify-center rounded-xl bg-primary px-6 py-4 text-center font-bold text-background-dark transition-opacity duration-200 hover:opacity-80">
+              Experimentar Grátis
+            </Link>
+            <Link href="/sign-in" className="flex w-full items-center justify-center rounded-xl px-6 py-4 text-center font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-gray-800">
+              Login/Registrar
+            </Link>
+          </>
+        )}
+      </div>
+    </PageTransition>
   );
 }

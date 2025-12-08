@@ -6,6 +6,7 @@ import { firebaseAuth } from "@/lib/firebase/client";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
+import { transferOnboardingData } from "@/lib/onboarding";
 
 interface EmailAuthModalProps {
   isOpen: boolean;
@@ -28,24 +29,32 @@ export function EmailAuthModal({ isOpen, onClose, mode }: EmailAuthModalProps) {
     setError(null);
 
     try {
+      let userCredential;
       if (mode === "signup") {
-        await createUserWithEmailAndPassword(firebaseAuth, email, password);
+        userCredential = await createUserWithEmailAndPassword(firebaseAuth, email, password);
       } else {
-        await signInWithEmailAndPassword(firebaseAuth, email, password);
+        userCredential = await signInWithEmailAndPassword(firebaseAuth, email, password);
       }
+
+      // Transfer onboarding data from localStorage to Firestore
+      if (userCredential.user) {
+        await transferOnboardingData(userCredential.user);
+      }
+
       router.push("/");
       onClose();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Erro na autenticação:", err);
-      if (err.code === "auth/email-already-in-use") {
+      const firebaseError = err as { code?: string };
+      if (firebaseError.code === "auth/email-already-in-use") {
         setError("Este email já está em uso. Tenta fazer login.");
-      } else if (err.code === "auth/invalid-email") {
+      } else if (firebaseError.code === "auth/invalid-email") {
         setError("Email inválido.");
-      } else if (err.code === "auth/weak-password") {
+      } else if (firebaseError.code === "auth/weak-password") {
         setError("A password deve ter pelo menos 6 caracteres.");
-      } else if (err.code === "auth/user-not-found") {
+      } else if (firebaseError.code === "auth/user-not-found") {
         setError("Utilizador não encontrado. Verifica o email.");
-      } else if (err.code === "auth/wrong-password") {
+      } else if (firebaseError.code === "auth/wrong-password") {
         setError("Password incorreta.");
       } else {
         setError("Erro ao fazer autenticação. Tenta novamente.");
@@ -116,14 +125,11 @@ export function EmailAuthModal({ isOpen, onClose, mode }: EmailAuthModalProps) {
             {loading
               ? "A processar..."
               : mode === "signup"
-              ? "Criar conta"
-              : "Entrar"}
+                ? "Criar conta"
+                : "Entrar"}
           </Button>
         </form>
       </div>
     </div>
   );
 }
-
-
-

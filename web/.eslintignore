@@ -1,0 +1,5 @@
+src/dataconnect-generated/*
+node_modules
+.next
+out
+build

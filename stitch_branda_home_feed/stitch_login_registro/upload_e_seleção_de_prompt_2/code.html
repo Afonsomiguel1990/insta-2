@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carregar e Gerar Melhoria - Botão Dinâmico</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2b6cee",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<main class="flex-1 pb-28">
+<header class="flex items-center p-4">
+<div class="flex size-12 shrink-0 items-center justify-start">
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-white">Melhorar Imagem</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-2xl">help_outline</span>
+</button>
+</div>
+</header>
+<div class="p-4">
+<div class="aspect-square w-full overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800">
+<img class="h-full w-full object-cover" data-alt="A portrait of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTGesYyh6yNF-dDSYfBRm3hHkj1UIm3jOxJiaCAZ7SqQ4RjWl0fpWFoYTw6CGxizIW2-6lbox_X503oNeJmK_c6mmNMq9nhrnP4PExMhO344PoG0wqtvD_qTyt10lk9pSTcz_N-UfxJ6SrTjDTUvaPSCyWaJDFCrWeVdMcn3VerZUnjFcLJVk8OdXccV2B7ZaBW-RsMj7hpicYY_vebTQnPsLdoXshy5jPAJWviSHKJRcj5RQVn7UJl9ktGocvUUbCbejDOiths8c"/>
+</div>
+</div>
+<div class="px-4 py-2">
+<p class="text-center text-sm text-gray-500 dark:text-gray-400">Sua imagem foi melhorada automaticamente pela nossa IA.</p>
+</div>
+<div class="flex flex-1 flex-wrap justify-between gap-3 px-4 py-3">
+<button class="flex min-w-[84px] flex-1 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800 h-12 px-5 text-gray-900 dark:text-white">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="truncate text-base font-bold leading-normal tracking-[0.015em]">Nova Foto</span>
+</button>
+<button class="flex min-w-[84px] flex-1 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-gray-200 dark:bg-gray-800 h-12 px-5 text-gray-900 dark:text-white">
+<span class="material-symbols-outlined text-xl">image</span>
+<span class="truncate text-base font-bold leading-normal tracking-[0.015em]">Outra da Galeria</span>
+</button>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 w-full bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
+<div class="px-4 pb-4 pt-2">
+<button class="flex h-12 w-full max-w-[480px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-xl">download</span>
+<span class="truncate text-base font-bold leading-normal tracking-[0.015em]">Download</span>
+</button>
+</div>
+<nav class="flex w-full items-center justify-around border-t border-gray-200 dark:border-gray-800 px-2 pb-2 pt-1">
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-xs font-medium">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 rounded-md p-2 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-bold">Melhorar</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">history</span>
+<span class="text-xs font-medium">Histórico</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500 dark:text-gray-400" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-xs font-medium">Perfil</span>
+</a>
+</nav>
+</footer>
+</div>
+
+</body></html>

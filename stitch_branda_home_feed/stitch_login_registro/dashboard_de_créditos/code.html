@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard de Créditos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2b6cee",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex-1 pb-28">
+<!-- Top App Bar -->
+<div class="flex items-center p-4">
+<div class="flex w-12 items-center justify-start">
+<p class="text-slate-900 dark:text-white text-base font-normal leading-normal">Olá, Usuário!</p>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Dashboard</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Credit Balance Display -->
+<div class="px-4 pt-6">
+<div class="flex flex-col items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800/50 p-6">
+<p class="text-base font-normal leading-normal text-slate-600 dark:text-slate-400">Créditos Disponíveis</p>
+<h2 class="text-[56px] font-bold leading-tight tracking-tighter text-slate-900 dark:text-white">125</h2>
+<p class="pt-2 text-center text-sm font-normal text-slate-500 dark:text-slate-400">Um crédito permite aprimorar uma imagem.</p>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="flex px-4 py-6">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Comprar Mais Créditos</span>
+</button>
+</div>
+<!-- Section Header -->
+<h3 class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-2">Recarregue seus Créditos</h3>
+<!-- Credit Packages -->
+<div class="flex flex-col gap-3 px-4">
+<!-- Package 1 -->
+<div class="relative flex cursor-pointer items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 transition-all hover:border-primary/50 dark:hover:border-primary/50">
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">local_mall</span>
+</div>
+<div class="flex-1">
+<p class="text-base font-bold text-slate-900 dark:text-white">50 Créditos</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">R$ 9,90</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">chevron_right</span>
+</div>
+<!-- Package 2 - Most Popular -->
+<div class="relative flex cursor-pointer items-center gap-4 rounded-xl border-2 border-primary bg-primary/10 p-4 transition-all">
+<div class="absolute -top-3 right-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Mais Popular</div>
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-3xl">star</span>
+</div>
+<div class="flex-1">
+<p class="text-base font-bold text-slate-900 dark:text-white">150 Créditos</p>
+<p class="text-sm text-slate-600 dark:text-slate-300">R$ 24,90</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-300">chevron_right</span>
+</div>
+<!-- Package 3 - Best Offer -->
+<div class="relative flex cursor-pointer items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-4 transition-all hover:border-primary/50 dark:hover:border-primary/50">
+<div class="absolute -top-3 right-4 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">Melhor Oferta</div>
+<div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">workspace_premium</span>
+</div>
+<div class="flex-1">
+<p class="text-base font-bold text-slate-900 dark:text-white">500 Créditos</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">R$ 79,90</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 border-t border-slate-200/80 bg-background-light/80 backdrop-blur-sm dark:border-slate-800/80 dark:bg-background-dark/80">
+<div class="flex h-20 items-center justify-around px-2">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill">home</span>
+<span class="text-xs font-bold">Início</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-xs">Aprimorar</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-xs">Histórico</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs">Ajustes</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>
